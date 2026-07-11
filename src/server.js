@@ -25,7 +25,7 @@ const server = http.createServer((request, response) => {
     }
 
     if (method === 'POST' && url === '/users'){
-        users.push({
+        users.push({ // coloca o objeto dentro do array
             id: 1,
             nome: "daniel mozi",
             email: "mozidani@gmail.com"
@@ -34,7 +34,7 @@ const server = http.createServer((request, response) => {
         return response.writeHead(201).end();
     }
 
-    return response.writeHead(404).end("Not found");
+    return response.writeHead(404).end("Not Found");
 })
 
 server.listen(3333);
