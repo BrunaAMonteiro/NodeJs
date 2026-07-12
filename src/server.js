@@ -9,6 +9,7 @@
 
 // importando modulo interno do node.js (http) com sintaxe ES6
 import http from "node:http";
+import { randomUUID } from "node:crypto";
 import { json } from "./middlewares/json.js";
 import { Database } from "./database.js";
 
@@ -32,7 +33,7 @@ const server = http.createServer(async (request, response) => {
 
     const user = {
       // coloca o objeto dentro do array
-      id: 1,
+      id: randomUUID(),
       nome: nome,
       email: email,
       }
