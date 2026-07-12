@@ -9,6 +9,8 @@
 
 // importando modulo interno do node.js (http) com sintaxe ES6
 import http from 'node:http'; 
+import { json } from './middlewares/json.js';
+
 
 const users = []; // salvando os usuários em memória (array)
 
@@ -17,20 +19,7 @@ const server = http.createServer( async (request, response) => {
     const method = request.method;
     const url = request.url;
 
-    const buffers = [];
-
-    for await (const chunk of request) {
-        buffers.push(chunk);
-    }
-     
-    try{
-        request.body = JSON.parse(Buffer.concat(buffers).toString());
-    }
-    catch{
-        request.body = null;
-    }
-
-
+    await json(request, response);
 
     if (method === 'GET' && url === '/users'){
         return response
