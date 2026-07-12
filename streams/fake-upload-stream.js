@@ -7,8 +7,8 @@ class OneToHoundredStream extends Readable {
     _read() {
         setTimeout(() => {
             const i = this.index++;
-            if (i > 100) {
-                this.pipe(null)
+            if (i > 5) {
+                this.push(null)
             }
             else {
                 const buf = Buffer.from(String(i));
