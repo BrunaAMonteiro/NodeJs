@@ -1,9 +1,17 @@
-
 {
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[typescript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": "off",
+    "strings": "off"
+  },
+  "eslint.validate": [
+    "javascript",
+    "typescript"
+  ]
 }
