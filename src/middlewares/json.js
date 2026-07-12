@@ -1,6 +1,6 @@
 // middleware => 
 
-export async function json(request, responde) {
+export async function json(request, response) {
     const buffers = [];
 
     for await (const chunk of request) {
@@ -13,5 +13,5 @@ export async function json(request, responde) {
     catch {
         request.body = null;
     }
-    setHeader("Content-type", "application/json")
+    response.setHeader("Content-type", "application/json")
 }

@@ -10,8 +10,9 @@
 // importando modulo interno do node.js (http) com sintaxe ES6
 import http from "node:http";
 import { json } from "./middlewares/json.js";
+import { Database } from "./database.js";
 
-const users = []; // salvando os usuários em memória (array)
+const database = new Database(); // salvando os usuários em memória (array)
 
 const server = http.createServer(async (request, response) => {
   const method = request.method;
@@ -20,21 +21,23 @@ const server = http.createServer(async (request, response) => {
   await json(request, response);
 
   if (method === "GET" && url === "/users") {
-    return response
-      .setHeader("Content-type", "application/json")
-      .end(JSON.stringify(users));
+    const users = database.select("users");
+    return response.end(JSON.stringify(users));
     // retorna os users em json
+    
   }
 
   if (method === "POST" && url === "/users") {
     const { nome, email } = request.body; // deseestruturacao
 
-    users.push({
+    const user = {
       // coloca o objeto dentro do array
       id: 1,
       nome: nome,
       email: email,
-    });
+      }
+    
+      database.insert('users', user);
 
     return response.writeHead(201).end();
   }
