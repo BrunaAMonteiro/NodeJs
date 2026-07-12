@@ -12,10 +12,25 @@ import http from 'node:http';
 
 const users = []; // salvando os usuários em memória (array)
 
-const server = http.createServer((request, response) => {
+const server = http.createServer( async (request, response) => {
 
     const method = request.method;
     const url = request.url;
+
+    const buffers = [];
+
+    for await (const chunk of request) {
+        buffers.push(chunk);
+    }
+     
+    try{
+        request.body = JSON.parse(Buffer.concat(buffers).toString());
+    }
+    catch{
+        request.body = null;
+    }
+
+
 
     if (method === 'GET' && url === '/users'){
         return response
@@ -25,10 +40,12 @@ const server = http.createServer((request, response) => {
     }
 
     if (method === 'POST' && url === '/users'){
+        const {nome, email } = request.body // deseestruturacao
+
         users.push({ // coloca o objeto dentro do array
             id: 1,
-            nome: "daniel mozi",
-            email: "mozidani@gmail.com"
+            nome: nome,
+            email: email,
         })
 
         return response.writeHead(201).end();
