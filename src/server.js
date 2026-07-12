@@ -8,39 +8,38 @@
 // HTTP Status Code - se deu certo ou errado e por qual motivo
 
 // importando modulo interno do node.js (http) com sintaxe ES6
-import http from 'node:http'; 
-import { json } from './middlewares/json.js';
-
+import http from "node:http";
+import { json } from "./middlewares/json.js";
 
 const users = []; // salvando os usuários em memória (array)
 
-const server = http.createServer( async (request, response) => {
+const server = http.createServer(async (request, response) => {
+  const method = request.method;
+  const url = request.url;
 
-    const method = request.method;
-    const url = request.url;
+  await json(request, response);
 
-    await json(request, response);
+  if (method === "GET" && url === "/users") {
+    return response
+      .setHeader("Content-type", "application/json")
+      .end(JSON.stringify(users));
+    // retorna os users em json
+  }
 
-    if (method === 'GET' && url === '/users'){
-        return response
-        .setHeader("Content-type", "application/json")
-        .end(JSON.stringify(users)); 
-        // retorna os users em json
-    }
+  if (method === "POST" && url === "/users") {
+    const { nome, email } = request.body; // deseestruturacao
 
-    if (method === 'POST' && url === '/users'){
-        const {nome, email } = request.body // deseestruturacao
+    users.push({
+      // coloca o objeto dentro do array
+      id: 1,
+      nome: nome,
+      email: email,
+    });
 
-        users.push({ // coloca o objeto dentro do array
-            id: 1,
-            nome: nome,
-            email: email,
-        })
+    return response.writeHead(201).end();
+  }
 
-        return response.writeHead(201).end();
-    }
-
-    return response.writeHead(404).end("Not Found");
-})
+  return response.writeHead(404).end("Not Found");
+});
 
 server.listen(3333);
