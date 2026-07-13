@@ -8,12 +8,16 @@
 // HTTP Status Code - se deu certo ou errado e por qual motivo
 
 // importando modulo interno do node.js (http) com sintaxe ES6
-import http from "node:http";
-import { randomUUID } from "node:crypto";
-import { json } from "./middlewares/json.js";
-import { Database } from "./database.js";
 
-const database = new Database(); // salvando os usuários em memória (array)
+// query parameters: URL Stateful => filtros, paginação, não-obrigatórios
+// route parameters:  identificação de recurso (na url tambem)
+// request body: envio de informações de um formulário (HTTPs)
+
+// edição e remoção
+
+import http from "node:http";
+import { json } from "./middlewares/json.js";
+import { routes } from "./routes.js";
 
 const server = http.createServer(async (request, response) => {
   const method = request.method;
@@ -21,26 +25,12 @@ const server = http.createServer(async (request, response) => {
 
   await json(request, response);
 
-  if (method === "GET" && url === "/users") {
-    const users = database.select("users");
-    return response.end(JSON.stringify(users));
-    // retorna os users em json
-    
-  }
-
-  if (method === "POST" && url === "/users") {
-    const { nome, email } = request.body; // deseestruturacao
-
-    const user = {
-      // coloca o objeto dentro do array
-      id: randomUUID(),
-      nome: nome,
-      email: email,
-      }
-    
-      database.insert('users', user);
-
-    return response.writeHead(201).end();
+  const route = routes.find(route => {
+    return route.method === method && route.path === url;
+  })
+  
+  if(route) {
+    return route.handler(request, response)
   }
 
   return response.writeHead(404).end("Not Found");
