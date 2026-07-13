@@ -9,7 +9,7 @@ const database = new Database(); // salvando os usuários em memória (array)
 export const routes = [
   {
     method: "GET",
-    path: buildRoutePath("/users") ,
+    path: buildRoutePath("/users"),
     handler: (request, response) => {
       const users = database.select("users");
       return response.end(JSON.stringify(users));
@@ -18,7 +18,7 @@ export const routes = [
 
   {
     method: "POST",
-    path: buildRoutePath("/users") ,
+    path: buildRoutePath("/users"),
     handler: (request, response) => {
       const name = request.body.name;
       const email = request.body.email;
@@ -36,11 +36,27 @@ export const routes = [
   },
 
   {
-    method: "DELETE",
-    path: buildRoutePath("/users/:id") ,
+    method: "PUT",
+    path: buildRoutePath("/users/:id"),
     handler: (request, response) => {
-        return response.end()
-    }
+      const { id } = request.params;
+      const { name, email } = request.body;
+      database.update("users", id, {
+        name,
+        email,
+      });
+      return response.writeHead(204).end();
+    },
   },
 
+  {
+    method: "DELETE",
+    path: buildRoutePath("/users/:id"),
+    handler: (request, response) => {
+      const { id } = request.params;
+      database.delete("users", id);
+
+      return response.writeHead(204).end();
+    },
+  },
 ];

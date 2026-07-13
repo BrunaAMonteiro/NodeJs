@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 // colocar coisa na pasta, tipo o cd
 
-const databasePath = new URL("../db.json", import.meta.url); 
+const databasePath = new URL("../db.json", import.meta.url);
 // pega o caminho pra onde vai ser criado
 
 export class Database {
@@ -37,5 +37,24 @@ export class Database {
     this.#persist();
 
     return data;
+  }
+
+  update(table, id, data) {
+    const rowIndex = this.#database[table].findIndex((row) => row.id === id);
+
+    if (rowIndex > -1) {
+      this.#database[table][rowIndex] = { id, ...data };
+      this.#persist();
+    }
+  }
+
+  delete(table, id) {
+    const rowIndex = this.#database[table].findIndex((row) => row.id === id);
+    // pega a linha e verifica se é igual o id da requisição
+
+    if (rowIndex > -1) {
+      this.#database[table].splice(rowIndex, 1);
+      this.#persist(); // reescreve o arquivo sem o registro que tem o id igual da requisição
+    }
   }
 }
