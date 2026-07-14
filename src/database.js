@@ -21,8 +21,17 @@ export class Database {
     fs.writeFile(databasePath, JSON.stringify(this.#database)); // cria
   }
 
-  select(table) {
-    const data = this.#database[table] ?? []; // se não tiver retorna [] => vazio
+  select(table, search) {
+    let data = this.#database[table] ?? [] // se não tiver retorna [] => vazio
+
+    if(search) {
+      data = data.filter(row => {
+        return Object.entries(search).some(([key, value])=>{
+          return row[key].toLowerCase().includes(value.toLowerCase()); 
+          // key = nome ou email
+        })
+      })
+    }
 
     return data;
   }
