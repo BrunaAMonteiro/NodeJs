@@ -10,7 +10,7 @@ export class Database {
   constructor() {
     fs.readFile(databasePath, "utf8")
       .then((data) => {
-        this.#database = JSON.parse(data);
+        this.#database = JSON.parse(data); 
       })
       .catch(() => {
         this.#persist();
@@ -18,23 +18,23 @@ export class Database {
   }
 
   #persist() {
-    fs.writeFile(databasePath, JSON.stringify(this.#database));
+    fs.writeFile(databasePath, JSON.stringify(this.#database)); // cria
   }
 
   select(table) {
-    const data = this.#database[table] ?? [];
+    const data = this.#database[table] ?? []; // se não tiver retorna [] => vazio
 
     return data;
   }
 
   insert(table, data) {
-    if (Array.isArray(this.#database[table])) {
-      this.#database[table].push(data);
+    if (Array.isArray(this.#database[table])) { // vê se é um array
+      this.#database[table].push(data); // coloca os dados no array
     } else {
-      this.#database[table] = [data];
+      this.#database[table] = [data]; // cria tabela e adiciona um array de dados 
     }
 
-    this.#persist();
+    this.#persist(); 
 
     return data;
   }

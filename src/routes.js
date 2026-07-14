@@ -53,7 +53,7 @@ export const routes = [
     method: "DELETE",
     path: buildRoutePath("/users/:id"),
     handler: (request, response) => {
-      const { id } = request.params;
+      const { id } = request.params; // desestruturado
       database.delete("users", id);
 
       return response.writeHead(204).end();
