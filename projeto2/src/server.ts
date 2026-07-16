@@ -1,13 +1,14 @@
 // tsx ==> só pra ambiente de desenvolvimento
 
 import fastify from 'fastify'
-
+import { knex } from './database.js'
 const app = fastify()
 
 // GET, POST, PUT, PATH, DELETE
 
-app.get('/hello', () => {
-  return 'hello word'
+app.get('/hello', async () => {
+  const tables = await knex('sqlite_schema').select('*')
+  return tables
 })
 
 app
