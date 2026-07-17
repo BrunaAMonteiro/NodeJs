@@ -1,3 +1,5 @@
 /node_modules
 
-tmp/app.dp
+db/app.dp
+
+.env
