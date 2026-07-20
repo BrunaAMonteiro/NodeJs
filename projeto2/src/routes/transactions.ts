@@ -2,37 +2,56 @@ import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
 import { randomUUID } from 'node:crypto'
 import { knex } from '../database.js'
+import { checkSessionIdExists } from '../middlewares/check-session-id-exists.js'
 
 // cookies <--> forma da gente manter contexto entre requisições
 
 export async function transactionsRoutes(app: FastifyInstance) {
-  app.get('/', async () => {
-    const transactions = await knex('transactions').select()
+  app.get('/', { preHandler: [checkSessionIdExists] }, async (request) => {
+    // const sessionId = request.cookies.sessionId
+    const { sessionId } = request.cookies
+
+    const transactions = await knex('transactions')
+      .where('session_id', sessionId)
+      .select()
 
     return {
       transactions,
     }
   })
 
-  app.get('/:id', async (request) => {
+  app.get('/:id', { preHandler: [checkSessionIdExists] }, async (request) => {
     const createSchemaParams = z.object({
       id: z.string().uuid(),
     })
     const { id } = createSchemaParams.parse(request.params)
 
-    const transactions = await knex('transactions').where('id', id).first()
+    const { sessionId } = request.cookies
+
+    const transactions = await knex('transactions')
+      .where({
+        session_id: sessionId,
+        id,
+      })
+      .first()
 
     return {
       transactions,
     }
   })
 
-  app.get('/summary', async () => {
-    const summary = await knex('transactions')
-      .sum('amount', { as: 'amount' })
-      .first()
-    return summary
-  })
+  app.get(
+    '/summary',
+    { preHandler: [checkSessionIdExists] },
+    async (request) => {
+      const { sessionId } = request.cookies
+      const summary = await knex('transactions')
+        .where('session_id', sessionId) // session_id tenha o mesmo sessionId dos cookies
+        .sum('amount', { as: 'amount' })
+        .first()
+      return summary
+    },
+  )
 
   app.post('/', async (request, reply) => {
     // { title, amount, type: credit or debit }
