@@ -4,6 +4,17 @@ import { randomUUID } from 'node:crypto'
 import { knex } from '../database.js'
 import { checkSessionIdExists } from '../middlewares/check-session-id-exists.js'
 
+// Testes automatizados
+// unitários: unidade da sua aplicação
+// integração: comunicação entre duas ou mais unidades
+// e2e - ponta a ponta: simulam um usuário operando na nossa aplicação
+
+// front-end: abre a página de login, figite o texto 'bruna@gmail.com' ...
+// back-end: chamadas HTTP, websockets
+
+// Pirâmide de testes: e2e (não dependem de nenhuma tecnologia, não dependem de arquitetura)
+// 2000 testes -> Testes e2e => 16min (e2e = testes longos)
+
 // cookies <--> forma da gente manter contexto entre requisições
 
 export async function transactionsRoutes(app: FastifyInstance) {
