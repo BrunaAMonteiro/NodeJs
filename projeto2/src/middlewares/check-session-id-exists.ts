@@ -12,4 +12,3 @@ export async function checkSessionIdExists(
     })
   }
 }
-// so ta aparecendo um pra mim nas transactions

@@ -7,6 +7,11 @@ import { checkSessionIdExists } from '../middlewares/check-session-id-exists.js'
 // cookies <--> forma da gente manter contexto entre requisições
 
 export async function transactionsRoutes(app: FastifyInstance) {
+  // preHendler global para que todas as rotas do arquivo dispare esta function
+  app.addHook('preHandler', async (request) => {
+    console.log(`[${request.method}] ${request.url}`)
+  })
+
   app.get('/', { preHandler: [checkSessionIdExists] }, async (request) => {
     // const sessionId = request.cookies.sessionId
     const { sessionId } = request.cookies
@@ -69,7 +74,7 @@ export async function transactionsRoutes(app: FastifyInstance) {
       request.body,
     )
 
-    let sessionId = request.cookies.session_id
+    let sessionId = request.cookies.sessionId
 
     if (!sessionId) {
       sessionId = randomUUID()
