@@ -65,7 +65,8 @@ export async function transactionsRoutes(app: FastifyInstance) {
         .where('session_id', sessionId) // session_id tenha o mesmo sessionId dos cookies
         .sum('amount', { as: 'amount' })
         .first()
-      return summary
+
+      return { summary }
     },
   )
 
