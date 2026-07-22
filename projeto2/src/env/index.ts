@@ -1,5 +1,14 @@
-import 'dotenv/config'
+import { config } from 'dotenv'
 import z from 'zod'
+
+if (process.env.NODE_ENV === 'test') {
+  config({ path: '.env.test' })
+} else {
+  config()
+}
+
+// se o node_env === test. Excuta o metodo config porém passando o path do arquivo como: .env.test, não mais env
+// se nao tiver a variavl 'test' vai executar o config sem passar nenhuma opcao
 
 // process.env
 

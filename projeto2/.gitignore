@@ -3,3 +3,5 @@
 db/app.dp
 
 .env
+
+.env.test
