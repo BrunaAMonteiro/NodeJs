@@ -46,7 +46,7 @@ describe('Transactions routes', () => {
 
     const listTransactionsResponse = await request(app.server)
       .get('/transactions')
-      .set('Cookie', cookies) // envia um cookie passando os cookies
+      .set('Cookie', cookies!) // envia um cookie passando os cookies
       .expect(200)
 
     expect(listTransactionsResponse.body.transactions).toEqual([
@@ -74,14 +74,14 @@ describe('Transactions routes', () => {
 
     const listTransactionsResponse = await request(app.server)
       .get('/transactions')
-      .set('Cookie', cookies) // envia um cookie passando os cookies
+      .set('Cookie', cookies!) // envia um cookie passando os cookies
       .expect(200)
 
     const transactionId = listTransactionsResponse.body.transactions[0].id
 
     const getTransactionResponse = await request(app.server)
       .get(`/transactions/${transactionId}`)
-      .set('Cookie', cookies) // envia um cookie passando os cookies
+      .set('Cookie', cookies!) // envia um cookie passando os cookies
       .expect(200)
 
     // corpo da listagem de transações seja igual a um array
@@ -109,7 +109,7 @@ describe('Transactions routes', () => {
 
     await request(app.server)
       .post('/transactions')
-      .set('Cookie', cookies)
+      .set('Cookie', cookies!)
       .send({
         title: 'Debit transaction',
         amount: 2000,
@@ -118,7 +118,7 @@ describe('Transactions routes', () => {
 
     const summaryResponse = await request(app.server)
       .get('/transactions/summary')
-      .set('Cookie', cookies) // envia um cookie passando os cookies
+      .set('Cookie', cookies!) // envia um cookie passando os cookies
       .expect(200)
 
     expect(summaryResponse.body.summary).toEqual({
